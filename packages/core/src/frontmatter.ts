@@ -93,7 +93,10 @@ function parseInlineValue(val: string): unknown {
 
 function parseScalar(raw: string): unknown {
   const s = raw.trim();
-  if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'"))) {
+  if (s.startsWith('"') && s.endsWith('"')) {
+    return s.slice(1, -1).replace(/\\(["\\])/g, '$1');
+  }
+  if (s.startsWith("'") && s.endsWith("'")) {
     return s.slice(1, -1);
   }
   if (s === 'true') return true;
