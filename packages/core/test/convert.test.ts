@@ -1,6 +1,13 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { convertFiles, detectFormat, zipFiles, unzipFiles } from '../src/index.ts';
+import {
+  convertFiles,
+  detectFormat,
+  parseFrontmatter,
+  serializeFrontmatter,
+  zipFiles,
+  unzipFiles,
+} from '../src/index.ts';
 
 describe('skills-converter core', () => {
   it('detects Claude Code plugin and converts to Antigravity', () => {
@@ -169,5 +176,11 @@ describe('skills-converter core', () => {
       () => convertFiles([{ path: '../../evil.txt', content: 'x' }], { target: 'antigravity' }),
       /Unsafe path traversal/,
     );
+  });
+
+  it('round-trips escaped quotes and backslashes in frontmatter', () => {
+    const description = 'A "quoted" path: C:\\skills\\README.md';
+    const serialized = serializeFrontmatter({ description }, 'Skill body.');
+    assert.equal(parseFrontmatter(serialized).data.description, description);
   });
 });
