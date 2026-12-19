@@ -1,6 +1,6 @@
 # Skills & Plugins Converter
 
-**A TypeScript toolkit for converting AI coding-agent skills, plugins, rules, agents, hooks, and MCP configurations across the Claude Code, OpenAI Codex, Antigravity, and Gemini CLI ecosystems.**
+**A TypeScript toolkit for converting AI coding-agent skills, plugins, rules, agents, hooks, and MCP configurations across the Claude Code, OpenAI Codex, Antigravity, and Gemini CLI ecosystems & vice-versa**
 
 Skills & Plugins Converter provides:
 
