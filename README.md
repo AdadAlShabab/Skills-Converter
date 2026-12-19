@@ -631,5 +631,3 @@ Review the target platform's current documentation and generated files before in
 ## License
 
 No root `LICENSE` or `LICENSE.md` file is currently present in this repository. Copyright and redistribution terms should be confirmed with the repository owner before distribution or reuse.
-#   S k i l l s - C o n v e r t e r  
- 

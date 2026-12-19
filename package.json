@@ -1,0 +1,21 @@
+{
+  "name": "skills-converter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "packages/cli",
+    "packages/extension"
+  ],
+  "scripts": {
+    "test": "node --test packages/core/test/*.test.ts",
+    "typecheck": "tsc -p tsconfig.base.json --noEmit",
+    "build": "npm run build -w @skills-converter/cli && npm run build -w @skills-converter/extension"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.2"
+  }
+}

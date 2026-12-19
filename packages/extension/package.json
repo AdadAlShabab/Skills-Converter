@@ -1,0 +1,13 @@
+{
+  "name": "@skills-converter/extension",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@skills-converter/core": "*",
+    "fflate": "^0.8.2"
+  }
+}

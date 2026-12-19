@@ -1,0 +1,15 @@
+{
+  "name": "@skills-converter/cli",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "skills-converter": "./dist/cli.mjs"
+  },
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@skills-converter/core": "*"
+  }
+}

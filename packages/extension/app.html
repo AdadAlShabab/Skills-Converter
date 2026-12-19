@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skills &amp; Plugins Converter</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Skills &amp; Plugins Converter</h1>
+        <p class="subtitle">
+          Convert between Claude Code, OpenAI Codex, Antigravity, and Gemini CLI
+        </p>
+      </header>
+
+      <section class="card">
+        <div class="tabs">
+          <button class="tab-btn active" data-mode="github">GitHub Repo URL</button>
+          <button class="tab-btn" data-mode="zip">ZIP Archive</button>
+          <button class="tab-btn" data-mode="folder">Local Folder</button>
+        </div>
+
+        <div class="tab-panel active" data-mode="github">
+          <label>
+            Repository or Subfolder URL
+            <input
+              id="github-url"
+              type="url"
+              placeholder="https://github.com/owner/repo or .../tree/main/plugins/my-plugin"
+            />
+          </label>
+          <label>
+            GitHub Token (optional, for private repos / higher rate limit)
+            <input id="github-pat" type="password" placeholder="ghp_..." />
+          </label>
+        </div>
+
+        <div class="tab-panel" data-mode="zip">
+          <label class="file-drop">
+            <span>Choose a <code>.zip</code> skill or plugin archive</span>
+            <input id="zip-input" type="file" accept=".zip" />
+          </label>
+        </div>
+
+        <div class="tab-panel" data-mode="folder">
+          <label class="file-drop">
+            <span>Choose a local skill or plugin folder</span>
+            <input id="folder-input" type="file" webkitdirectory directory multiple />
+          </label>
+        </div>
+
+        <div class="options-grid">
+          <label>
+            Source Format
+            <select id="source-format">
+              <option value="auto" selected>Auto-detect</option>
+              <option value="claude">Claude Code</option>
+              <option value="codex">OpenAI Codex</option>
+              <option value="antigravity">Antigravity</option>
+              <option value="gemini-cli">Gemini CLI</option>
+            </select>
+          </label>
+          <label>
+            Target Format
+            <select id="target-format">
+              <option value="antigravity" selected>Antigravity (plugin.json + skills/)</option>
+              <option value="gemini-cli">Gemini CLI (gemini-extension.json)</option>
+              <option value="claude">Claude Code (.claude-plugin/)</option>
+              <option value="codex">OpenAI Codex (.codex-plugin/)</option>
+            </select>
+          </label>
+          <label>
+            Plugin Name Override (optional)
+            <input id="plugin-name" type="text" placeholder="my-converted-plugin" />
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="convert-btn" class="primary">Convert</button>
+          <div id="status" class="status"></div>
+        </div>
+      </section>
+
+      <section id="results" class="card hidden">
+        <div class="results-header">
+          <span id="badge-summary" class="badge"></span>
+          <button id="download-btn" class="primary">Download .zip</button>
+        </div>
+
+        <ul id="warnings" class="warnings hidden"></ul>
+
+        <div class="preview-split">
+          <ul id="file-list" class="file-list"></ul>
+          <div class="preview-pane">
+            <div class="preview-toolbar">
+              <button id="copy-btn">Copy File</button>
+            </div>
+            <pre id="file-preview"></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

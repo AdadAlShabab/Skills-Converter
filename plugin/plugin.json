@@ -1,0 +1,11 @@
+{
+  "name": "skill-converter",
+  "displayName": "Skill & Plugin Converter",
+  "version": "1.0.0",
+  "description": "Convert Claude Code, OpenAI Codex, Antigravity, and Gemini CLI skills, plugins, and repositories into ready-to-use bundles.",
+  "suggestedPrompts": [
+    "Convert this Claude Code plugin repo into an Antigravity plugin",
+    "Convert my Codex skills folder to Gemini CLI extension format",
+    "Export this Antigravity plugin as a Claude Code plugin"
+  ]
+}
